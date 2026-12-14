@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#292524">
+  <meta name="description" content="Shop one-of-a-kind vintage and thrift finds, curated daily.">
+  <title>RetroThread | Curated Vintage Finds</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #292524; background: #fafaf9; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; }
+    header, footer { background: white; border-color: #e7e5e4; }
+    header { position: sticky; top: 0; z-index: 1; border-bottom: 1px solid #e7e5e4; }
+    .nav, main, footer > div { width: min(1120px, calc(100% - 32px)); margin: auto; }
+    .nav { min-height: 64px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { color: #1c1917; font-weight: 750; font-size: 21px; text-decoration: none; letter-spacing: -.04em; }
+    .brand span { color: #92400e; }
+    main { padding: 32px 0 56px; }
+    .hero { position: relative; overflow: hidden; padding: clamp(32px, 7vw, 64px); border-radius: 26px; background: #1c1917; color: #fafaf9; }
+    .eyebrow { color: #fcd34d; text-transform: uppercase; letter-spacing: .12em; font-size: 12px; font-weight: 700; }
+    h1 { max-width: 650px; margin: 14px 0; font-size: clamp(36px, 7vw, 58px); line-height: 1.06; letter-spacing: -.05em; }
+    h1 span { color: #fbbf24; }
+    .hero p { max-width: 540px; margin: 0; color: #d6d3d1; line-height: 1.7; }
+    .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 16px; margin: 24px 0; border: 1px solid #e7e5e4; border-radius: 18px; background: white; }
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; }
+    button, input { font: inherit; }
+    .filter, .claim { border: 0; border-radius: 10px; padding: 10px 14px; cursor: pointer; font-size: 13px; font-weight: 650; }
+    .filter { background: #f5f5f4; color: #57534e; }
+    .filter.active { background: #1c1917; color: white; }
+    .search { width: min(260px, 100%); padding: 10px 13px; border: 1px solid #e7e5e4; border-radius: 10px; background: #fafaf9; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 235px), 1fr)); gap: 20px; }
+    .card { overflow: hidden; display: flex; flex-direction: column; border: 1px solid #e7e5e4; border-radius: 20px; background: white; }
+    .photo { aspect-ratio: 4 / 4.5; display: grid; place-items: center; background: linear-gradient(145deg, #e7e5e4, #d6d3d1); color: #78716c; font-size: 42px; }
+    .details { padding: 17px; }
+    .details h2 { margin: 0; font-size: 16px; line-height: 1.4; }
+    .meta { margin: 8px 0 16px; color: #78716c; font-size: 12px; }
+    .buyrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .price { font-weight: 750; }
+    .claim { background: #1c1917; color: white; }
+    .claim:disabled { background: #e7e5e4; color: #78716c; cursor: default; }
+    .empty { grid-column: 1 / -1; padding: 48px; text-align: center; color: #78716c; background: white; border: 1px solid #e7e5e4; border-radius: 18px; }
+    footer { border-top: 1px solid #e7e5e4; padding: 22px 0; color: #78716c; font-size: 12px; }
+    footer > div { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    @media (max-width: 560px) { .controls { align-items: stretch; } .search { width: 100%; } footer > div { flex-direction: column; } }
+  </style>
+</head>
+<body>
+  <header><nav class="nav"><a class="brand" href="/">Retro<span>Thread</span></a><span>Curated thrift · Kenya</span></nav></header>
+  <main>
+    <section class="hero">
+      <div class="eyebrow">One-of-a-kind pieces</div>
+      <h1>Sustainable style,<br><span>curated daily.</span></h1>
+      <p>Every piece is hand-picked, inspected, and unique. Find your next favourite vintage piece before it's gone.</p>
+    </section>
+    <section aria-label="Shop collection">
+      <div class="controls">
+        <div class="filters" id="filters"></div>
+        <input class="search" id="search" type="search" placeholder="Search vintage finds..." aria-label="Search items">
+      </div>
+      <div class="grid" id="items" aria-live="polite"></div>
+    </section>
+  </main>
+  <footer><div><span>© 2026 RetroThread Thrift Co. All rights reserved.</span><span>Curated sustainable fashion. Every piece is one of one.</span></div></footer>
+  <script>
+    const inventory = [
+      { title: "1994 Oversized Corduroy Work Jacket", price: 3200, size: "L", category: "Outerwear", condition: "Great Vintage", icon: "🧥" },
+      { title: "Vintage Graphic Fade Tee", price: 1500, size: "M", category: "Tops", condition: "Distressed / Worn", icon: "👕" },
+      { title: "80s Pleated High-Waist Wool Trousers", price: 2400, size: "S", category: "Bottoms", condition: "Mint / Like New", icon: "👖" },
+      { title: "Classic Tortoiseshell Frames", price: 1200, size: "One Size", category: "Accessories", condition: "Mint / Like New", icon: "🕶️" },
+      { title: "Washed Canvas Carpenter Pants", price: 2800, size: "XL", category: "Bottoms", condition: "Great Vintage", icon: "👖" }
+    ];
+    let category = "All";
+    const filters = ["All", "Outerwear", "Tops", "Bottoms", "Accessories"];
+    const filterBox = document.querySelector("#filters");
+    const itemsBox = document.querySelector("#items");
+    function renderFilters() {
+      filterBox.innerHTML = filters.map(name => `<button class="filter${category === name ? " active" : ""}" type="button" aria-pressed="${category === name}">${name === "All" ? "All Items" : name}</button>`).join("");
+      filterBox.querySelectorAll("button").forEach(button => button.addEventListener("click", () => { category = button.textContent === "All Items" ? "All" : button.textContent; renderFilters(); renderItems(); }));
+    }
+    function renderItems() {
+      const query = document.querySelector("#search").value.trim().toLowerCase();
+      const shown = inventory.filter(item => (category === "All" || item.category === category) && `${item.title} ${item.category} ${item.size}`.toLowerCase().includes(query));
+      itemsBox.innerHTML = shown.length ? shown.map((item, index) => `<article class="card"><div class="photo" aria-hidden="true">${item.icon}</div><div class="details"><h2>${item.title}</h2><p class="meta">${item.category} · Size ${item.size} · ${item.condition}</p><div class="buyrow"><span class="price">KES ${item.price.toLocaleString()}</span><button class="claim" type="button" data-index="${index}">Claim Piece</button></div></div></article>`).join("") : '<div class="empty">No items match your search. Try another category or search term.</div>';
+      itemsBox.querySelectorAll(".claim").forEach(button => button.addEventListener("click", () => { button.disabled = true; button.textContent = "Claimed"; }));
+    }
+    document.querySelector("#search").addEventListener("input", renderItems);
+    renderFilters();
+    renderItems();
+  </script>
+</body>
+</html>
